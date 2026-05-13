@@ -6,7 +6,8 @@ class Categorie(models.Model):
     nom_categorie = models.CharField(max_length=100)
     description = models.TextField()
     date_creation = models.DateTimeField(auto_now_add=True)
-    
+    def __str__(self):
+        return self.nom_categorie
 
 
 class Article(models.Model):

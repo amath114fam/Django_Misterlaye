@@ -119,7 +119,9 @@
             <strong>{{ comment.username }}</strong>
             <small>{{ comment.date_commentaire }}</small>
             <p>{{ comment.message }}</p>
-            <a href=" {% url "updateComment" comment.id %}">Modifier le commentaire</a>  <a href=" {% url "deleteComment" comment.id %}">Supprimer le commentaire</a>   
+          {% if user == comment.username %}
+            <a href=" {% url "updateComment" comment.id %}">Modifier le commentaire</a>  <br> <a href=" {% url "deleteComment" comment.id %}">Supprimer le commentaire</a> 
+          {% endif %}  
         </div>
     {% empty %}
         <p>Aucun commentaire pour le moment.</p>

@@ -47,15 +47,18 @@ class InscriptionView(CreateView):
     template_name = "inscription.html"
     success_url = reverse_lazy('connexion') 
 
-class updateComment(UpdateView):
+class updateComment(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     model = Commentaire
     template_name = "updateComment.html"
     fields = ["message"]
+    def test_func(self):
+        comment = self.get_object()
+        return self.request.user == comment.username
 
     def get_success_url(self):
         return reverse_lazy('detail_article', kwargs={'pk': self.object.article.pk})
 
-class deleteComment(DeleteView):
+class deleteComment(LoginRequiredMixin, DeleteView):
     model = Commentaire
     template_name = "deleteComment.html"
 

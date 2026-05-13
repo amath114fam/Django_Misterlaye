@@ -6,7 +6,15 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Hello world</h1>
+    {% if  user.is_authenticated%}
+    <form method="post" action="{% url "logout" %}">
+        {% csrf_token %}
+        <button type="submit">Se Déconnecter</button>
+    </form>
+    {% else %}
+     <a href="{% url "login" %}">Se connecter</a>
+    </form>
+    {% endif %}
     {% block content %}{% endblock %}
 </body>
 </html>
